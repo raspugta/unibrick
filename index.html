@@ -1,214 +1,172 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UniBrick: Concrete Blocks, Pavers and Bricks | Amritsar, Punjab and J&amp;K</title>
-<meta name="description" content="Concrete solid and hollow blocks, interlocking pavers, kerbstones and fly-ash bricks from Amritsar. Uniform size, consistent quality. WhatsApp for a quote.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UniBrick: concrete blocks, bricks and pavers in Amritsar</title>
+<meta name="description" content="Concrete solid and hollow blocks, fly-ash bricks, interlocking pavers and kerbstones from Amritsar, for homes across Punjab and J&amp;K. Count your blocks, design your driveway and get a quote on WhatsApp.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#25282B">
-<link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#dfe2dc">
+<meta property="og:title" content="UniBrick: घर एक बार ही बनता है">
+<meta property="og:description" content="Blocks, bricks, pavers and kerbs from Amritsar. Watch a house go up block by block, then count yours.">
+<meta property="og:url" content="https://raspugta.github.io/unibrick/">
+<meta property="og:image" content="https://raspugta.github.io/unibrick/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mukta+Mahee:wght@700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
-<body>
+<body class="loading">
+<a class="skip" href="#him">Skip the 3D build</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="loader" id="loader" role="status"><div class="ld-wall" id="ldWall"></div><p>Laying the first course <b id="ldN">0</b>%</p></div>
 
 <header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a href="#top" class="brand" aria-label="UniBrick home"><img src="logo.png" alt="UniBrick" width="186" height="56"></a>
-    <nav class="links" id="links">
-      <a href="#range">Products</a>
-      <a href="#quality">Quality</a>
-      <a href="#calc">Calculator</a>
-      <a href="#pavers">Paver studio</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-g nav-cta" data-wa="Hi UniBrick, I'd like a quote.">Get a quote</a>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
-  </div>
+  <a class="brand" href="#top" aria-label="UniBrick, back to top"><img src="assets/logo.png" alt="UniBrick" width="544" height="184"></a>
+  <nav id="links" aria-label="Main">
+    <a href="#products">Products</a><a href="#checks">4 checks</a><a href="#calc">Block calculator</a><a href="#pavers">Paver studio</a>
+  </nav>
+  <a class="btn go" href="#contact" id="navList">Get a quote<span class="n" id="navN" hidden></span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
 </header>
 
 <main id="top">
 
-<!-- HERO -->
-<section class="hero dark">
-  <div class="courses"></div>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <div class="eyebrow">Amritsar · Punjab · J&amp;K</div>
-      <h1 class="h-xl"><span class="line"><span>Bricks and</span></span><span class="line"><span>blocks for a</span></span><span class="line"><span>house that’s</span></span><span class="line"><span class="g">built once.</span></span></h1>
-      <p class="lede">Concrete solid and hollow blocks, interlocking pavers, kerbstones and fly-ash bricks. Uniform size, consistent quality, delivered to your site.</p>
-      <div class="ctas">
-        <a class="btn btn-g btn-lg" data-wa="Hi UniBrick, I'm building and need a quote for blocks/bricks.">
-          <svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-          WhatsApp for a quote</a>
-        <a class="btn btn-o btn-lg" href="#range">See products</a>
-      </div>
-      <ul class="chips">
-        <li>Vibro-compacted</li><li>Properly cured</li><li>Uniform size</li>
-      </ul>
+<!-- THE BUILD: hero, five products, finished house -->
+<section class="build" id="products" data-scene="house">
+  <div class="pin" id="housePin">
+    <div class="hero" id="hero">
+      <h1 lang="hi">घर एक बार<br>ही बनता है।</h1>
+      <p>A house is built once. UniBrick makes the blocks, bricks and pavers that go into it, in Amritsar, for homes across Punjab and J&amp;K.</p>
+      <div class="row"><a class="btn go" data-wa="Hi UniBrick, I'm building and need a quote for blocks/bricks.">Get a price on WhatsApp</a><button class="btn line" id="play">Watch the house go up</button></div>
     </div>
-    <div class="hero-art">
-      <div class="tilt" id="tilt"><svg id="heroSvg" class="iso" aria-label="Concrete blocks stacking into a house wall"></svg></div>
-      <button class="replay" id="replay" aria-label="Build the wall again">↻ Build again</button>
+    <p class="note" id="plotNote">Khaali plot, chune ki lakeerein, aur pehli brick.</p>
+    <div class="chapters" id="chapters"></div>
+    <div class="done" id="done">
+      <h2>Ek supplier.<br>Poori site.</h2>
+      <p>This house took <b id="total"></b> pieces, all drawn at true size. Yours will need its own count.</p>
+      <ul id="tally"></ul>
+      <div class="row"><a class="btn go" href="#calc">Count my blocks</a></div>
     </div>
-  </div>
-  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
-</section>
-
-<!-- RANGE -->
-<section class="sec" id="range">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow dk">Our range</div><h2 class="h-l">Ek supplier.<br><span class="g">Poori site.</span></h2></div>
-      <p class="sub">Walls, partitions, driveways, footpaths and boundaries. One call covers everything that goes into the ground and up the walls.</p>
-    </div>
-    <div class="grid5" id="products"></div>
+    <ol class="courses" id="courses" aria-label="Products"></ol>
   </div>
 </section>
 
-<!-- CRACK -->
-<section class="sec dark crack-sec" id="why">
-  <div class="courses"></div>
-  <div class="wrap crack-in">
-    <div>
-      <div class="eyebrow">Why it matters</div>
-      <h2 class="h-l light">Ghar ek baar<br>banta hai.</h2>
-      <p class="lede" id="crackLine">A small price difference on one block can become a big problem in the wall. Try it.</p>
-      <div class="seg" role="tablist" aria-label="Choose a block">
-        <button class="on" data-mode="good" role="tab" aria-selected="true">UniBrick block</button>
-        <button data-mode="bad" role="tab" aria-selected="false">Sasta block</button>
-      </div>
+<!-- HIM -->
+<section class="him" id="him">
+  <div class="wrap him-in">
+    <div class="him-t">
+      <blockquote>“You should stop choosing your bricks just by their price.”</blockquote>
+      <p class="who"><b data-founder>The man behind UniBrick</b><span>Amritsar</span></p>
+      <p>He says it on camera too. Before you buy a single brick, from us or from anyone else, ask what went into it. He gives you the four things to check in 17 seconds.</p>
+      <div class="row"><a class="btn ink" data-wa="Hi, I saw your video on the UniBrick website. I have a question about my site: ">Ask him on WhatsApp</a><a class="btn line" href="https://www.instagram.com/unibrickgroup/" target="_blank" rel="noopener">More videos on Instagram</a></div>
     </div>
-    <div class="wall-box" id="wallBox"><svg id="wallSvg" viewBox="0 0 960 560" aria-label="A wall of blocks"></svg></div>
+    <div class="him-v" id="himV">
+      <video id="face" src="assets/face.mp4" poster="assets/face.jpg" playsinline muted loop preload="metadata" aria-label="UniBrick explains the 4 checks before buying bricks"></video>
+      <button class="snd" id="snd" aria-pressed="false">Play with sound</button>
+    </div>
   </div>
 </section>
 
-<!-- QUALITY -->
-<section class="sec" id="quality">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow dk">Quality</div><h2 class="h-l">4 checks before<br><span class="g">you buy any block.</span></h2></div>
-      <p class="sub">Brick lene se pehle ye 4 cheezein check karo. Each one comes with a simple test you can do on site, from any supplier, us included.</p>
+<!-- 4 CHECKS -->
+<section class="checks" id="checks" data-scene="checks">
+  <div class="pin">
+    <div class="ck-head"><h2>Brick lene se pehle<br>ye 4 cheezein check karo.</h2></div>
+    <div class="ck-list" id="ckList"></div>
+    <ol class="ck-nav" id="ckNav" aria-label="Checks"></ol>
+  </div>
+</section>
+
+<!-- SASTA -->
+<section class="sasta" id="sasta" data-scene="sasta">
+  <div class="pin">
+    <div class="st-t" id="stT">
+      <div class="st-a"><h2>Ek sasti brick.</h2><p>It costs a little less today. Once it is in the wall, you can hardly tell.</p></div>
+      <div class="st-b"><h2>Poori deewar kamzor.</h2><p>“Small price difference can create big problems later on in the future.”</p><button class="btn go" id="fix">Put the right block back</button></div>
+      <div class="st-c"><h2>Sahi block.<br>Seedhi deewar.</h2><p>Same wall, same height. The difference was one block.</p><div class="row"><a class="btn go" data-wa="Hi UniBrick, I'd like the price for solid blocks.">Ask today's price</a><button class="btn line lt" id="unfix">Break it again</button></div></div>
     </div>
-    <div class="q-wrap">
-      <div class="q-stick"><div class="q-visual">
-        <svg id="qSvg" class="iso"></svg>
-        <div class="q-count"><span id="qNum">01</span><small>of 4 checks</small></div>
-      </div></div>
-      <ol class="q-list" id="qList"></ol>
-    </div>
+    <p class="tiny">Illustration, not a load test.</p>
   </div>
 </section>
 
 <!-- CALCULATOR -->
-<section class="sec calc-sec" id="calc">
+<section class="calc" id="calc">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow dk">Block calculator</div><h2 class="h-l">Kitne blocks<br><span class="g">lagenge?</span></h2></div>
-      <p class="sub">Put in your wall size and get a quick estimate. Send it to us on WhatsApp and we’ll confirm the count and price.</p>
-    </div>
-    <div class="calc">
-      <form class="calc-form" id="calcForm" onsubmit="return false">
-        <fieldset class="prod-pick" id="prodPick">
-          <legend>Product</legend>
-        </fieldset>
+    <div class="hd"><h2>Kitne blocks lagenge?</h2><p>Type your size and the wall gets built at true scale, block for block, next to a person 1.7 m tall. Drag to turn it.</p></div>
+    <div class="tool">
+      <form id="calcForm" onsubmit="return false">
+        <fieldset class="seg" id="cMode"><legend>What are you building?</legend><label><input type="radio" name="mode" value="wall"><span>One wall</span></label><label><input type="radio" name="mode" value="room" checked><span>Full room</span></label></fieldset>
+        <fieldset class="seg" id="cProd"><legend>Built with</legend></fieldset>
         <div class="fields">
-          <label>Wall length <span class="unit">ft</span><input type="number" id="cL" value="40" min="1" max="2000" inputmode="decimal"></label>
-          <label>Wall height <span class="unit">ft</span><input type="number" id="cH" value="10" min="1" max="60" inputmode="decimal"></label>
-          <label>Doors &amp; windows <span class="unit">sq ft</span><input type="number" id="cO" value="40" min="0" inputmode="decimal"></label>
+          <label for="cL">Length, ft<input id="cL" type="number" inputmode="decimal" min="1" max="2000" value="16"></label>
+          <label for="cB" id="cBw">Width, ft<input id="cB" type="number" inputmode="decimal" min="1" max="2000" value="12"></label>
+          <label for="cH">Height, ft<input id="cH" type="number" inputmode="decimal" min="1" max="60" value="10"></label>
+          <label for="cO">Openings, sq ft<input id="cO" title="Doors and windows together" type="number" inputmode="decimal" min="0" value="53"></label>
         </div>
-        <label class="range-lbl">Wastage allowance <b id="cWv">5%</b><input type="range" id="cW" min="0" max="10" value="5"></label>
+        <label class="rng" for="cW">Extra for breakage <b id="cWv">5%</b><input id="cW" type="range" min="0" max="10" value="5"></label>
       </form>
-      <div class="calc-out dark">
-        <div class="out-top">
-          <div class="out-lbl">You’ll need about</div>
-          <div class="out-num"><span id="cOut">0</span> <small id="cUnit">blocks</small></div>
-          <div class="out-meta" id="cMeta"></div>
-        </div>
-        <svg id="calcWall" class="calc-wall" preserveAspectRatio="xMidYMax meet"></svg>
-        <a class="btn btn-g btn-lg wide" id="calcWa">Send this to UniBrick on WhatsApp</a>
-        <p class="fine">Estimate for a single-leaf wall with 10 mm joints. Final count is confirmed by UniBrick.</p>
+      <div class="view" id="calcView" data-scene="calc" role="img" aria-label="3D model of your wall. Drag to turn it."></div>
+      <div class="out">
+        <p class="big"><b id="cOut" aria-live="polite">0</b> <span id="cUnit">blocks</span></p>
+        <p class="meta" id="cMeta"></p>
+        <div class="row"><a class="btn go" id="cWa">Send this on WhatsApp</a><button class="btn line" id="cAdd">Add to my quote</button></div>
       </div>
     </div>
+    <p class="tiny" id="cFine">Estimate with 10 mm joints and 400 × 200 mm block or 230 × 75 mm brick faces. UniBrick confirms the final count.</p>
   </div>
 </section>
 
 <!-- PAVER STUDIO -->
-<section class="sec" id="pavers">
-  <div class="wrap pav-in">
-    <div>
-      <div class="eyebrow dk">Paver studio</div>
-      <h2 class="h-l">Design your<br><span class="g">driveway.</span></h2>
-      <p class="sub">Pick a pattern and two colours to see how interlocking pavers could look outside your gate. Then send the design to us.</p>
-      <div class="pav-ctrl">
-        <div class="ctrl-lbl">Pattern</div>
-        <div class="pills" id="patPick"></div>
-        <div class="ctrl-lbl">Main colour</div>
-        <div class="sw" id="c1Pick"></div>
-        <div class="ctrl-lbl">Accent colour</div>
-        <div class="sw" id="c2Pick"></div>
-      </div>
-      <a class="btn btn-d btn-lg" id="pavWa">Ask about this design</a>
-      <p class="fine dk">Colours are a preview. Ask us which colours are in stock.</p>
+<section class="pavers" id="pavers">
+  <div class="wrap pv">
+    <div class="view" id="pavView" data-scene="pavers" role="img" aria-label="3D paver floor. Tap a paver to change its colour."></div>
+    <div class="pv-t">
+      <h2>Apna driveway khud banao.</h2>
+      <p>Start from a pattern, then tap or drag across the pavers to paint your own.</p>
+      <div class="ctl"><h3 id="lP">Pattern</h3><div class="pills" id="pPat" role="group" aria-labelledby="lP"></div></div>
+      <div class="ctl two"><div><h3 id="l1">Main colour</h3><div class="sw" id="pC1" role="group" aria-labelledby="l1"></div></div><div><h3 id="l2">Second colour</h3><div class="sw" id="pC2" role="group" aria-labelledby="l2"></div></div></div>
+      <p class="meta" id="pMeta"></p>
+      <div class="row"><a class="btn go" id="pWa">Ask about this design</a><button class="btn line" id="pAdd">Add to my quote</button><button class="btn line" id="pSave">Save picture</button></div>
+      <p class="tiny">Colours are a preview. Ask which ones are in stock.</p>
     </div>
-    <div class="pav-stage"><svg id="pavSvg" class="iso"></svg></div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="sec dark" id="process">
-  <div class="courses"></div>
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">How a block is made</div><h2 class="h-l light">From mix<br><span class="g">to your site.</span></h2></div>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="st-n">01</div><h3>Mix</h3><p>Cement, sand and stone dust, measured for the right water-cement ratio.</p></div>
-      <div class="step"><div class="st-n">02</div><h3>Vibro-press</h3><p>Vibration and pressure pack the mix tight, so fewer air gaps stay inside.</p></div>
-      <div class="step"><div class="st-n">03</div><h3>Curing</h3><p>Blocks are kept wet for days so the cement reaches its full strength.</p></div>
-      <div class="step"><div class="st-n">04</div><h3>Dispatch</h3><p>Loaded and delivered to sites across Amritsar, Punjab and J&amp;K.</p></div>
-    </div>
-    <div class="belt" aria-hidden="true"><div class="belt-track" id="belt"></div></div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="cta-band" id="contact">
-  <div class="wrap cta-in">
-    <div>
-      <h2 class="h-l light">Building soon?<br>Get a quote today.</h2>
-      <p class="lede">Tell us what you’re building and where. We reply on WhatsApp.</p>
+<section class="contact" id="contact">
+  <div class="eve" aria-hidden="true"></div>
+  <div class="wrap ct">
+    <div class="ct-t">
+      <h2>Kab shuru<br>kar rahe ho?</h2>
+      <p>Tell us what you are building. It opens WhatsApp with everything filled in, and you press send.</p>
+      <p class="tel"><a href="tel:+916284141275">+91 62841 41275</a></p>
+      <p class="pb" lang="pa">ਘਰ ਇੱਕ ਵਾਰ ਬਣਦਾ ਹੈ।</p>
     </div>
-    <div class="cta-card">
-      <a class="phone" href="tel:+916284141275">+91 62841 41275</a>
-      <a class="btn btn-w btn-lg wide" data-wa="Hi UniBrick, I'd like a quote.">WhatsApp us</a>
-      <a class="btn btn-ow btn-lg wide" href="tel:+916284141275">Call now</a>
-      <div class="cta-meta">UniBrick Industries Group · Amritsar, Punjab<br>Serving Punjab and Jammu &amp; Kashmir</div>
-    </div>
+    <form class="card" id="quote" novalidate>
+      <label for="qN">Your name<input id="qN" name="name" autocomplete="name"></label>
+      <label for="qC">Site is in<input id="qC" name="city" autocomplete="address-level2" placeholder="Amritsar, Jammu, Pathankot…"></label>
+      <fieldset><legend>What do you need?</legend><div class="pills" id="qP"></div></fieldset>
+      <div class="list" id="list" hidden><h3>From this page</h3><ul id="listU"></ul></div>
+      <label for="qM">Anything else<textarea id="qM" name="msg" rows="2" placeholder="Quantity, floor, when you need it"></textarea></label>
+      <p class="err" id="qE" role="alert"></p>
+      <button class="btn go wide">Open WhatsApp with this</button>
+    </form>
   </div>
+  <footer class="wrap foot">
+    <img src="assets/logo.png" alt="UniBrick" width="544" height="184" loading="lazy">
+    <p>UniBrick Industries Group, Amritsar, Punjab. Serving Punjab and Jammu &amp; Kashmir.</p>
+    <p><a href="https://www.instagram.com/unibrickgroup/" target="_blank" rel="noopener">@unibrickgroup</a><span>Website by Automixa</span></p>
+  </footer>
 </section>
-
 </main>
 
-<footer class="foot dark">
-  <div class="wrap foot-in">
-    <div class="foot-brand"><span class="logo-pill"><img src="logo.png" alt="UniBrick" width="150" height="45"></span>
-      <p>Concrete blocks, pavers, kerbstones and bricks for homes and projects across Punjab and J&amp;K.</p></div>
-    <div class="foot-col"><h4>Products</h4><a href="#range">Solid blocks</a><a href="#range">Hollow blocks</a><a href="#range">Interlocking pavers</a><a href="#range">Kerbstones</a><a href="#range">Fly-ash bricks</a></div>
-    <div class="foot-col"><h4>Tools</h4><a href="#calc">Block calculator</a><a href="#pavers">Paver studio</a><a href="#quality">4 quality checks</a></div>
-    <div class="foot-col"><h4>Contact</h4><a href="tel:+916284141275">+91 62841 41275</a><a data-wa="Hi UniBrick!">WhatsApp</a><a href="https://instagram.com/unibrickgroup" target="_blank" rel="noopener">@unibrickgroup</a></div>
-  </div>
-  <div class="wrap foot-base"><span>© <span id="yr"></span> UniBrick Industries Group</span><span>Website concept by Automixa</span></div>
-</footer>
-
-<a class="wa-fab" data-wa="Hi UniBrick, I'd like a quote." aria-label="WhatsApp UniBrick">
-  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-</a>
-<div class="mbar"><a class="btn btn-g" data-wa="Hi UniBrick, I'd like a quote.">WhatsApp for a quote</a><a class="btn btn-ow" href="tel:+916284141275" aria-label="Call">Call</a></div>
-
-<script src="app.js"></script>
+<div class="mbar" id="mbar"><a class="btn go" data-wa="Hi UniBrick, I'd like a quote.">WhatsApp</a><a class="btn lt2" href="tel:+916284141275">Call</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
