@@ -140,7 +140,7 @@ async function start() {
   let CW = 0, CH = 0, px = 1, want = Math.min(devicePixelRatio || 1, lite ? 1.75 : 1.75), slow = 0;
   const size = () => { CW = canvas.clientWidth; CH = canvas.clientHeight; px = want; renderer.setPixelRatio(px); renderer.setSize(CW, CH, false); views.forEach((v) => (v.w = 0)); }; size(); addEventListener('resize', () => { if (canvas.clientWidth !== CW || canvas.clientHeight !== CH) size(); });
   const ckHead = $('.ck-head'), arts = $$('#chapters article'), cnts = arts.map((a) => $('.cnt b', a)), bars = $$('#courses button'), cks = $$('#ckList article'), ckb = $$('#ckNav button'), nav = $('#nav'), sts = ['.st-a', '.st-b', '.st-c'].map((s) => $(s)), hero = $('#hero'), note = $('#plotNote'), done = $('#done'), courses = $('#courses'), mbar = $('#mbar');
-  let last = performance.now(), lastY = 0, firstPaint = true, cTop = -1; const th = $('meta[name=theme-color]');
+  let last = performance.now(), lastY = 0, firstPaint = true, warming = true, cTop = -1; const th = $('meta[name=theme-color]');
 
   function dom() {
     const s = S.house, h = innerHeight;
@@ -163,7 +163,7 @@ async function start() {
     const off = cTop < 0 ? 0 : cTop - scrollY;
     renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true); let drew = false;
     views.forEach((v, i) => {
-      const r = rs[i], y = r.top - off; if (r.bottom < 0 || r.top > innerHeight || r.width < 2) return; drew = true;
+      const r = rs[i], y = r.top - off; if (!v.set.ready || r.bottom < 0 || r.top > innerHeight || r.width < 2) return; drew = true;
       if (v.w !== r.width || v.h !== r.height || (v.set === house && house.last !== v)) { v.w = r.width; v.h = r.height; v.set.resize(r.width, r.height, px); if (v.set === house) { house.last = v; house.shadowDirty = true; } if (v.set === calcSet && wallKey) { const [mode, product, len, wid, hgt, open] = wallKey.split(','); calcSet.set({ mode, product, len: +len, wid: +wid, hgt: +hgt, open: +open }, false); } }
       v.go(dt, t, r); const b = CH - y - r.height, y0 = Math.max(0, b), y1 = Math.min(CH, b + r.height); if (y1 <= y0) return;
       renderer.setViewport(r.left, b, r.width, r.height); renderer.setScissor(Math.max(0, r.left), y0, r.width, y1 - y0); if (v.set.shadowDirty) { renderer.shadowMap.needsUpdate = true; v.set.shadowDirty = false; } renderer.render(v.set.scene, v.set.camera);
@@ -171,13 +171,28 @@ async function start() {
     });
     dom();
     // step the resolution down if this device cannot keep up
-    if (drew && !firstPaint && raw < 400) { slow = slow * 0.96 + raw * 0.04; if (slow > 27 && want > 0.9 && now - frame.t0 > 2500) { want = Math.max(0.85, want * 0.8); frame.t0 = now; slow = 16; size(); } } if (firstPaint) { firstPaint = false; frame.t0 = now; slow = 16; }
+    if (drew && !firstPaint && !warming && raw < 400) { slow = slow * 0.96 + raw * 0.04; if (slow > 27 && want > 0.9 && now - frame.t0 > 2500) { want = Math.max(0.85, want * 0.8); frame.t0 = now; slow = 16; size(); } } if (firstPaint) { firstPaint = false; frame.t0 = now; slow = 16; }
   }
-  // compile and upload everything once behind the loader, so nothing hitches mid-scroll
-  house.settle(); house.resize(CW, CH); for (const s of [6.9, 3, 0]) { house.update(0.016, 0, s, ptr, true); renderer.shadowMap.needsUpdate = true; renderer.setViewport(0, 0, CW, CH); renderer.setScissor(0, 0, 4, 4); renderer.setScissorTest(true); renderer.render(house.scene, house.camera); await tick(); }
-  for (const [s, k] of [[checks, 1.9], [sasta, 0.5], [calcSet, 0], [pav, 0]]) { s.resize(CW, CH, px); s.update(0.016, 0, k, ptr, false); renderer.shadowMap.needsUpdate = true; renderer.render(s.scene, s.camera); await tick(); } calcSet.replay(); views.forEach((v) => (v.w = 0));
+  // compile and upload each set once, so nothing hitches mid-scroll. Only the soil and the first brick wait behind the loader:
+  // the blocks sit on a hidden layer until they are ready, then the lower sets follow.
+  const blocks = []; house.scene.traverse((o) => o.isInstancedMesh && blocks.push(o)); const layer = (l) => blocks.forEach((o) => o.layers.set(l));
+  const warm = async (set, stages, still) => {
+    set.resize(CW, CH, px);
+    for (const k of stages) { set.update(0.016, 0, k, ptr, still); if (k === stages[0] && k !== 0.001) { await renderer.compileAsync(set.scene, set.camera); set.update(0.016, 0, k, ptr, still); } renderer.shadowMap.needsUpdate = true; renderer.setViewport(0, 0, CW, CH); renderer.setScissor(0, 0, 4, 4); renderer.setScissorTest(true); renderer.render(set.scene, set.camera); await tick(); }
+    set.ready = set.shadowDirty = true; views.forEach((v) => (v.w = 0));
+  };
+  const warmRest = async () => {
+    await renderer.compileAsync(house.scene, house.camera); layer(0); house.shadowDirty = true;
+    const left = [[checks, 1.9], [sasta, 0.5], [calcSet, 0], [pav, 0]];
+    while (left.length) { // whichever is closest to the screen goes first
+      const far = ([s]) => Math.abs(views.find((v) => v.set === s).e.getBoundingClientRect().top); left.sort((a, b) => far(a) - far(b)); const [s, k] = left.shift();
+      await warm(s, [k], false); if (s === calcSet) calcSet.replay(); await new Promise((r) => setTimeout(r, 120));
+    }
+    slow = 16; frame.t0 = performance.now(); warming = false;
+  };
+  house.settle(); layer(1); await warm(house, [0.001], true);
   prog(1); root.classList.add('gl'); renderer.setAnimationLoop(frame); 
   const deep = location.hash.length > 1 && $(location.hash); if (deep) { document.body.classList.remove('loading'); scrollTo(0, top(deep)); } else if (!calm) house.drop();
-  setTimeout(() => { document.body.classList.remove('loading'); $('#loader').classList.add('off'); lenis?.start(); setTimeout(() => $('#loader').remove(), 900); if (!deep && !calm) house.drop(); }, 180);
+  setTimeout(() => { document.body.classList.remove('loading'); $('#loader').classList.add('off'); lenis?.start(); setTimeout(() => $('#loader').remove(), 900); if (!deep && !calm) house.drop(); setTimeout(warmRest, deep || calm ? 0 : 900); }, 180);
 }
 start().catch((e) => { console.error('3D unavailable, showing the flat page.', e); root.classList.add('nogl'); document.body.classList.remove('loading'); $('#loader')?.remove(); lenis?.start(); lenis && (function f(t) { lenis.raf(t); requestAnimationFrame(f); })(0); calc(); $('#pavers .hd p, #pavers p').textContent = 'Tell us the size, the pattern and the colours you want.'; Object.assign($('#pWa'), { href: wa('Hi UniBrick, I want pavers for a driveway.\nArea: ___ sq ft. Which patterns and colours are in stock, and what is the price?'), target: '_blank', rel: 'noopener' }); });

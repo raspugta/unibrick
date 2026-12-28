@@ -19,7 +19,7 @@ export const SIZE = {
 const loader = new THREE.TextureLoader();
 export const tex = {};
 export async function loadTextures(onProgress) {
-  const jobs = { concrete: 'concrete.jpg', soil: 'soil.jpg', soilN: 'soil_n.jpg', grass: 'grass.jpg' };
+  const jobs = { concrete: 'concrete.webp', soil: 'soil.webp', soilN: 'soil_n.webp', grass: 'grass.webp' };
   let n = 0; const names = Object.entries(jobs);
   await Promise.all(names.map(async ([k, f]) => {
     const t = await loader.loadAsync('assets/' + f);
